@@ -693,8 +693,9 @@ window.lancerMoteur = () => {
 
   // ---------- mushaf : réduire l'arabe d'une page si une ligne déborde ----------
   function fitPages() {
-    document.querySelectorAll(".page").forEach((pg) => {
-      pg.style.fontSize = "";
+    const pgs = [...document.querySelectorAll(".page")], tailles = [];
+    pgs.forEach((pg) => { pg.style.fontSize = ""; });
+    pgs.forEach((pg) => {
       let worst = 1;
       // largeur réelle des mots (une ligne centrée qui déborde le fait des deux côtés : scrollWidth ne le voit pas)
       pg.querySelectorAll(".mline").forEach((l) => {
@@ -703,8 +704,9 @@ window.lancerMoteur = () => {
         const need = k.reduce((s, e) => s + e.getBoundingClientRect().width, 0) + gap * (k.length - 1);
         const r = l.clientWidth / Math.max(need, l.scrollWidth); if (r < worst) worst = r;
       });
-      if (worst < 1) pg.style.fontSize = Math.floor(AR * worst * 0.98 * 10) / 10 + "px";
+      if (worst < 1) tailles.push([pg, Math.floor(AR * worst * 0.98 * 10) / 10 + "px"]);
     });
+    tailles.forEach(([pg, t]) => { pg.style.fontSize = t; });
   }
 
   // ---------- rendu du français ----------
@@ -713,8 +715,8 @@ window.lancerMoteur = () => {
   // (partie gauche des deux traits, au-dessus de la jonction ; hamza / madda de l'alif compris), et on « troue »
   // exactement ces pixels sur la copie du dessus : seule la branche de l'alif prend la couleur, comme la référence.
   const LA_CACHE = new Map();
-  function lamAlif() {
-    document.querySelectorAll('.pile.la').forEach((p) => {
+  function lamAlif(liste) {
+    liste.forEach((p) => {
       const top = p.lastElementChild, tr = top.getBoundingClientRect(); if (!tr.width) return;
       const nodes = [], tw = document.createTreeWalker(top, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) nodes.push(n);
       const at = (o) => { for (const t of nodes) { if (o <= t.length) return [t, o]; o -= t.length; } return null; };
@@ -783,8 +785,8 @@ window.lancerMoteur = () => {
   // petit mîm du iqlâb : on dessine le mot sur un canevas caché AVEC et SANS le mîm ; la tache d'encre (près de la lettre)
   // qui n'existe presque pas sans le mîm, c'est le mîm : on la « troue » sur la copie du dessus pour laisser voir le vert dessous
   const IQ_CACHE = new Map();
-  function iqlabMasque() {
-    document.querySelectorAll(".pile.iqm").forEach((p) => {
+  function iqlabMasque(liste) {
+    liste.forEach((p) => {
       const top = p.lastElementChild, tr = top.getBoundingClientRect(); if (!tr.width) return;
       const nodes = [], tw = document.createTreeWalker(top, NodeFilter.SHOW_TEXT); let n; while ((n = tw.nextNode())) nodes.push(n);
       const at = (o) => { for (const t of nodes) { if (o <= t.length) return [t, o]; o -= t.length; } return null; };
@@ -837,6 +839,15 @@ window.lancerMoteur = () => {
       masque(top, url.top); p.querySelectorAll(".la-c").forEach((el) => masque(el, url.bas));
     });
   }
+  // les découpes de couleur (alif, petit mîm) ne changent pas la mise en page : d'abord ce qui est à l'écran, le reste ensuite par petits bouts
+  let masquesTour = 0;
+  function masques() {
+    const tour = ++masquesTour, h = innerHeight, l = [...document.querySelectorAll(".pile.la, .pile.iqm")].map((p) => { const r = p.getBoundingClientRect(); return { p, d: r.bottom < 0 ? -r.bottom : Math.max(0, r.top - h) }; }).sort((a, b) => a.d - b.d);
+    const faire = (p) => { if (p.classList.contains("la")) lamAlif([p]); if (p.classList.contains("iqm")) iqlabMasque([p]); };
+    let i = 0; while (i < l.length && l[i].d < h * 0.5) faire(l[i++].p);
+    const suite = () => { if (tour !== masquesTour) return; const t = performance.now(); while (i < l.length && performance.now() - t < 8) faire(l[i++].p); if (i < l.length) setTimeout(suite, 16); };
+    setTimeout(suite, 200);
+  }
   // garder sa place : on retient le premier mot arabe visible sous la barre du haut, puis on y revient
   const ancre = () => {
     const h = $("header") ? $("header").getBoundingClientRect().bottom : 0;
@@ -846,7 +857,7 @@ window.lancerMoteur = () => {
   const allerAncre = (a) => { if (!a) return; const w = document.querySelector(`.w[data-v="${a.v}"][data-i="${a.i}"]`); if (w) window.scrollBy(0, w.getBoundingClientRect().top - a.off); };
   function render(second) {
     if (second) return rendu(true);
-    const a = scrollY > 0 ? ancre() : null; rendu(false); allerAncre(a);
+    const a = scrollY > 0 ? ancre() : null; rendu(false); allerAncre(a); masques();
   }
   function rendu(second) {
     root.style.setProperty("--fr", FR + "px");
@@ -855,8 +866,6 @@ window.lancerMoteur = () => {
     root.style.setProperty("--ar", AR + "px");
     root.style.setProperty("--res", Math.max(0, Math.round(FR * 1.35 + 8 + EC)) + "px");
     if (MODE === "pages" && !second) { document.querySelectorAll(".mline").forEach((l) => (l.style.marginBottom = "")); fitPages(); }
-    if (!second) { lamAlif(); iqlabMasque(); }
-    if (!second && document.fonts && !rendu.fr) { rendu.fr = 1; document.fonts.ready.then(() => { lamAlif(); iqlabMasque(); }); }
     const FONT = FR, MIN_FONT = Math.max(2, FR * 0.72);
     const boxes = [...document.querySelectorAll(".box")];
     const rects = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
@@ -1356,7 +1365,7 @@ window.lancerMoteur = () => {
   let tt = null;
   window.addEventListener("scroll", () => { clearTimeout(tt); tt = setTimeout(() => { const k = topVerse(); majTitre(k); garderPlace(); }, 150); }, { passive: true });
   build();
-  render();
+  showMarks();
   // arrivée : lien vers un verset (#2:255) ou une page (#p50), sinon la place gardée
   const allerArrivee = () => {
     const h = decodeURIComponent(location.hash.slice(1));
@@ -1364,14 +1373,18 @@ window.lancerMoteur = () => {
     if (/^p\d+$/.test(h)) { history.replaceState(null, "", location.pathname); goPage(+h.slice(1)); return; }
     try { const a = JSON.parse(sessionStorage.getItem(CLE) || "null"); if (a) { const w = document.querySelector(`.w[data-v="${a.v}"][data-i="${a.i}"]`); if (w) window.scrollTo(0, w.getBoundingClientRect().top + scrollY - a.off); } } catch (e) {}
   };
-  allerArrivee();
-  { const k = topVerse(); majTitre(k); }
-  showMarks();
-  // on n'affiche le texte qu'une fois la vraie police chargée et la place retrouvée (pas de saut visible)
-  const montrer = () => document.documentElement.classList.remove("charge");
-  setTimeout(montrer, 4000);
-  if (document.fonts) document.fonts.ready.then(() => { render(); requestAnimationFrame(montrer); }); else montrer();
-  if (XL && XL.rtl && document.fonts) document.fonts.load("20px \"Noto Nastaliq Urdu\"").then(() => render());
+  // on calcule la page une seule fois, quand la vraie police est chargée, puis on l'affiche à la bonne place (pas de saut visible)
+  let parti = false;
+  const demarrer = () => {
+    if (parti) { render(); return; } // police arrivée très tard : on refait le calcul
+    parti = true; render(); allerArrivee(); dernierY = scrollY; { const k = topVerse(); majTitre(k); } // la barre du haut reste visible à l'arrivée
+    requestAnimationFrame(() => document.documentElement.classList.remove("charge"));
+  };
+  if (document.fonts) {
+    const pol = ['30px "' + PO + '"', '26px "Amiri Quran"'].concat(XL && XL.rtl ? ['500 20px "Noto Nastaliq Urdu"'] : []).map((f) => document.fonts.load(f, "بسم"));
+    Promise.all(pol).then(() => document.fonts.ready).then(demarrer, demarrer);
+    setTimeout(() => { if (!parti) demarrer(); }, 4000);
+  } else demarrer();
 };
 
 // Lecture par juz (le fichier entier), par hizb ou par sourate : on garde seulement les versets de l'unité,
