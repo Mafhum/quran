@@ -38,6 +38,8 @@ header.cache{transform:translateY(-110%)}
 #reglages .aideb{width:100%;border:0;border-radius:10px;padding:9px;font-size:13px;font-weight:600;background:#f0d68a;color:#1f4e5f}
 #reglages{display:none;position:absolute;left:0;right:0;top:100%;background:#1f4e5f;padding:8px 10px 10px;box-shadow:0 8px 16px #0003;border-radius:0 0 12px 12px}
 #reglages.open{display:block}
+#reglages.long{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body:has(#reglages.open) #defil{visibility:hidden}
 #reglages .rs{background:#ffffff12;border-radius:12px;padding:6px 10px 8px;margin-top:8px}
 #reglages .rt{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#f0d68a;margin:2px 0 4px}
 #reglages .rg{display:grid;grid-template-columns:8.6em 1fr;align-items:center;gap:8px;padding:5px 0;font-size:13px;color:#e6f0f2}
@@ -102,12 +104,18 @@ header.cache{transform:translateY(-110%)}
 #reglages .coche i{position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#d6e6ea;transition:transform .15s}
 #reglages .coche.on{background:#f0d68a}
 #reglages .coche.on i{transform:translateX(22px);background:#1f4e5f}
-#defil{display:none;position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;background:#1f4e5fe6;border-radius:26px;padding:4px;align-items:center;gap:2px;color:#fff;box-shadow:0 3px 12px #0004;direction:ltr;user-select:none;-webkit-user-select:none}
+#defil{display:none;position:fixed;left:0;top:0;z-index:6;background:#1f4e5fe6;border-radius:17px;padding:2px;align-items:center;color:#fff;box-shadow:0 2px 8px #0004;direction:ltr;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:grab}
 #defil.open{display:flex}
-#defil button{border:0;background:none;color:#fff;width:42px;height:40px;border-radius:20px;font-size:20px;line-height:1;padding:0;touch-action:manipulation}
+#defil.debout{flex-direction:column}
+#defil.prise{background:#1f4e5f;box-shadow:0 0 0 2px #f0d68a,0 6px 18px #0007;cursor:grabbing}
+#defil button{border:0;background:none;color:#fff;width:34px;height:28px;border-radius:14px;font-size:16px;line-height:1;padding:0;touch-action:none;position:relative}
+#defil button::after{content:"";position:absolute;inset:-5px 0}
+#defil.debout button{width:24px;height:34px;border-radius:12px}
+#defil.debout button::after{inset:0 -4px}
 #defil button:disabled{opacity:.3}
 #defil #dfp{background:#f0d68a;color:#1f4e5f;display:flex;align-items:center;justify-content:center}
-#defil #dfn{min-width:24px;text-align:center;font-size:17px;font-weight:700;color:#f0d68a}
+#defil #dfp svg{width:12px;height:12px}
+#defil #dfn{min-width:20px;text-align:center;font-size:14px;font-weight:700;color:#f0d68a}
 .tf-goo{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid #eee3cf}.tf-goo a{display:inline-block;border-radius:10px;padding:8px 14px;background:#1f4e5f;color:#fff;font-size:15px;font-weight:600;text-decoration:none}.tf-goo small{display:block;margin-top:7px;color:#666;font-size:12.5px;line-height:1.5}html[lang=ur] .tf-goo small,html[lang=ur] .tf-goo a{line-height:2}
 #toast{position:fixed;top:120px;left:50%;transform:translateX(-50%);background:#1f4e5fee;color:#fff;padding:8px 14px;border-radius:20px;font-size:13px;opacity:0;transition:opacity .3s;z-index:10;pointer-events:none}
 #view{padding:6px 0 20px}
@@ -125,7 +133,7 @@ header.cache{transform:translateY(-110%)}
 #titre{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto;line-height:1.15}#titre small{display:block;font-size:.62em;font-weight:400;opacity:.85;overflow:hidden;text-overflow:ellipsis}
 .hzb{display:inline-block;align-self:center;direction:ltr;font:600 10px/1.4 system-ui,sans-serif;color:#8a6d2c;background:#f7efd9;border:1px solid #e0cf9f;border-radius:6px;padding:0 5px;margin:0 3px;white-space:nowrap;vertical-align:middle}
 .hzb.bm{background:#1f4e5f;color:#fff;border-color:#1f4e5f}.hzb.bm::before{content:"🔖 "}
-.hzrow{display:flex;direction:rtl;margin:6px 0 4px;line-height:1}.hzrow .hzb{margin:0}
+.hzrow{position:relative;height:0;direction:ltr}.hzrow .hzb{position:absolute;margin:0;font-size:6px;line-height:7px;padding:0 2.5px;border-width:.6px;border-radius:3px;z-index:1}.hzrow .hzb::after{content:"";position:absolute;inset:-7px -8px}
 .mline{display:flex;direction:rtl;justify-content:center;column-gap:.28em;white-space:nowrap}
 .etire .mline{justify-content:space-between;column-gap:0}
 .etire .mline.courte{justify-content:flex-start;column-gap:.28em}
@@ -170,7 +178,8 @@ footer{font-size:12px;color:#555;padding:16px;line-height:1.5}
 </div>
 <div class="rs"><div class="rt"><span class="l-fr">Affichage</span><span class="l-tr">Görünüm</span><span class="l-en">Display</span><span class="l-de">Anzeige</span><span class="l-sq">Pamja</span><span class="l-bs">Prikaz</span><span class="l-ro">Afișare</span><span class="l-bn">প্রদর্শন</span><span class="l-ur">ڈسپلے</span><span class="l-es">Visualización</span><span class="l-id">Tampilan</span></div>
 <div class="rg"><span class="rl"><span class="l-fr">Lecture par</span><span class="l-tr">Okuma birimi</span><span class="l-en">Read by</span><span class="l-de">Lesen nach</span><span class="l-sq">Lexo sipas</span><span class="l-bs">Čitaj po</span><span class="l-ro">Citire pe</span><span class="l-bn">পড়ার ভাগ</span><span class="l-ur">پڑھنے کی تقسیم</span><span class="l-es">Leer por</span><span class="l-id">Baca per</span></span><span class="choix"><button data-un="juz"><span class="l-fr">Juz</span><span class="l-tr">Cüz</span><span class="l-en">Juz</span><span class="l-de">Juz</span><span class="l-sq">Xhuzi</span><span class="l-bs">Džuz</span><span class="l-ro">Juz</span><span class="l-bn">পারা</span><span class="l-ur">پارہ</span><span class="l-es">Yuz</span><span class="l-id">Juz</span></button><button data-un="hizb"><span class="l-fr">Hizb</span><span class="l-tr">Hizb</span><span class="l-en">Hizb</span><span class="l-de">Hizb</span><span class="l-sq">Hizb</span><span class="l-bs">Hizb</span><span class="l-ro">Hizb</span><span class="l-bn">হিযব</span><span class="l-ur">حزب</span><span class="l-es">Hizb</span><span class="l-id">Hizb</span></button><button data-un="sourate"><span class="l-fr">Sourate</span><span class="l-tr">Sûre</span><span class="l-en">Surah</span><span class="l-de">Sure</span><span class="l-sq">Sure</span><span class="l-bs">Sura</span><span class="l-ro">Sura</span><span class="l-bn">সূরা</span><span class="l-ur">سورت</span><span class="l-es">Sura</span><span class="l-id">Surah</span></button></span></div>
-<div class="rg"><span class="rl"><span class="l-fr">Taille du français</span><span class="l-tr">Meal yazı boyutu</span><span class="l-en">Translation size</span><span class="l-de">Größe der Übersetzung</span><span class="l-sq">Madhësia e përkthimit</span><span class="l-bs">Veličina prijevoda</span><span class="l-ro">Mărimea traducerii</span><span class="l-bn">অনুবাদের আকার</span><span class="l-ur">ترجمے کا سائز</span><span class="l-es">Tamaño de la traducción</span><span class="l-id">Ukuran terjemahan</span></span><input id="sz" type="hidden"><input id="sa" type="hidden"><span class="chiffres" id="szb"><button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="4">4</button><button data-t="5">5</button></span></div>
+<div class="rg"><span class="rl"><span class="l-fr">Taille du français</span><span class="l-tr">Meal yazı boyutu</span><span class="l-en">Translation size</span><span class="l-de">Größe der Übersetzung</span><span class="l-sq">Madhësia e përkthimit</span><span class="l-bs">Veličina prijevoda</span><span class="l-ro">Mărimea traducerii</span><span class="l-bn">অনুবাদের আকার</span><span class="l-ur">ترجمے کا سائز</span><span class="l-es">Tamaño de la traducción</span><span class="l-id">Ukuran terjemahan</span></span><input id="sz" type="hidden"><input id="sa" type="hidden"><span class="chiffres" id="szb"><button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button></span></div>
+<div class="rg"><span class="rl"><span class="l-fr">Arabe seul</span><span class="l-tr">Yalnız Arapça</span><span class="l-en">Arabic only</span><span class="l-de">Nur Arabisch</span><span class="l-sq">Vetëm arabisht</span><span class="l-bs">Samo arapski</span><span class="l-ro">Doar în arabă</span><span class="l-bn">শুধু আরবি</span><span class="l-ur">صرف عربی</span><span class="l-es">Solo árabe</span><span class="l-id">Arab saja</span></span><span><button id="arb" class="coche" role="switch" aria-checked="false"><i></i></button></span></div>
 <div class="rg"><span class="rl"><span class="l-fr">Défilement auto</span><span class="l-tr">Otomatik kaydırma</span><span class="l-en">Auto-scroll</span><span class="l-de">Automatisch scrollen</span><span class="l-sq">Lëvizje automatike</span><span class="l-bs">Automatsko pomicanje</span><span class="l-ro">Derulare automată</span><span class="l-bn">স্বয়ংক্রিয় স্ক্রল</span><span class="l-ur">خودکار اسکرول</span><span class="l-es">Desplazamiento automático</span><span class="l-id">Gulir otomatis</span></span><span><button id="dfb" class="coche" role="switch" aria-checked="false"><i></i></button></span></div>
 <div class="rg cachee"><span class="rl"><span class="l-fr">Couleur des traits</span><span class="l-tr">Çizgi rengi</span><span class="l-en">Line colour</span><span class="l-de">Farbe der Striche</span><span class="l-sq">Ngjyra e vijave</span><span class="l-bs">Boja crta</span><span class="l-ro">Culoarea liniilor</span><span class="l-bn">রেখার রং</span><span class="l-ur">لکیروں کا رنگ</span><span class="l-es">Color de las líneas</span><span class="l-id">Warna garis</span></span><input id="st" type="hidden"><span class="chiffres" id="stb"><button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="4">4</button><button data-t="5">5</button></span></div>
 <div class="rg cachee"><span class="rl"><span class="l-fr">Écart AR / FR</span><span class="l-tr">Arapça–meal arası</span><span class="l-en">Gap Arabic / translation</span><span class="l-de">Abstand Arabisch / Übersetzung</span><span class="l-sq">Largësia arabisht / përkthim</span><span class="l-bs">Razmak arapski / prijevod</span><span class="l-ro">Distanța arabă / traducere</span><span class="l-bn">আরবি ও অনুবাদের মাঝের দূরত্ব</span><span class="l-ur">عربی اور ترجمے کا فاصلہ</span><span class="l-es">Espacio entre el árabe y la traducción</span><span class="l-id">Jarak antara teks Arab dan terjemahan</span></span><input id="sec" type="hidden"><span class="chiffres" id="secb"><button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button><button data-t="4">4</button><button data-t="5">5</button></span></div>
@@ -509,13 +518,14 @@ window.lancerMoteur = () => {
   const HZ = new Map((NAV.hz || []).map((k, i) => [k, i + 1])), MOT_HZ = (NAV.motHz || {})[LANG] || "Hizb";
   const hizbDe = (k) => { const [s, v] = k.split(":").map(Number); let n = 1; (NAV.hz || []).forEach((h, i) => { const [a, b] = h.split(":").map(Number); if (s > a || (s === a && v >= b)) n = i + 1; }); return n; };
   const majTitre = (k) => { $("#titre").innerHTML = esc(nomS(+k.split(":")[0])) + "<small>" + esc(TXT.juz + " " + Math.ceil(hizbDe(k) / 2) + " · " + MOT_HZ + " " + hizbDe(k)) + "</small>"; };
+  const HZ_DE = {}; HZ.forEach((n, k) => (HZ_DE[n] = k));
   const etiqHz = (k) => { const n = HZ.get(k); return `<span class="hzb" data-h="${n}">${n % 2 ? "J" + (n + 1) / 2 + " · " : ""}H${n}</span>`; };
   const nomS = (s) => (LANG === "tr" && NAV.s[s - 1][5]) || NAV.s[s - 1][2];
   const TF_SRC_EN = "Tafsir Al-Mukhtasar, Markaz Tafsir, Riyadh — no official English version yet: French translation, version 1.0.0 — source: QuranEnc.com";
   const fichierJuz = (j) => "juz_" + String(j).padStart(2, "0") + ".html";
   const juzDePage = (p) => { let j = 0; NAV.juzP.forEach((q, n) => { if (q && p >= q) j = n + 1; }); return j || 1; };
   const GR = "normal"; // on garde les groupes longs (la version « plus petits » reste dans donnees/ si besoin)
-  let FR = Math.min(14, +store.get("fr", "5")), AR = 34 /* taille de l arabe fixe */, TRAIT = 25, LG = 0, EC = -6; // réglages cachés le 26/12/2026 (classe « cachee » dans gabarit.js) : valeurs choisies par nous, les anciens choix enregistrés sont ignorés
+  let FR = Math.max(5, Math.min(14, +store.get("fr", "7") || 7)) /* 3 tailles : 5, 7 (départ), 10 ; les anciennes plus petites passent à 5 */, AR = 34 /* taille de l arabe fixe */, TRAIT = 25, LG = 0, EC = -6; // réglages cachés le 26/12/2026 (classe « cachee » dans gabarit.js) : valeurs choisies par nous, les anciens choix enregistrés sont ignorés
   const root = document.documentElement;
   const view = $("#view");
 
@@ -855,17 +865,37 @@ window.lancerMoteur = () => {
     return null;
   };
   const allerAncre = (a) => { if (!a) return; const w = document.querySelector(`.w[data-v="${a.v}"][data-i="${a.i}"]`); if (w) window.scrollBy(0, w.getBoundingClientRect().top - a.off); };
+  // étiquette J / H : toute petite, juste au-dessus du signe ۞ (ou du premier mot du hizb s’il n’y a pas de signe), sans écarter les lignes
+  let mesureHz = null;
+  function placerHz() {
+    document.querySelectorAll(".hzrow .hzb").forEach((e) => {
+      const w = document.querySelector(`.w[data-v="${HZ_DE[e.dataset.h]}"][data-i="1"]`); if (!w) return;
+      const tw = document.createTreeWalker(w, NodeFilter.SHOW_TEXT); let n, r = null, signe = false;
+      while ((n = tw.nextNode())) { const i = n.data.indexOf("۞"); if (i >= 0) { const g = document.createRange(); g.setStart(n, i); g.setEnd(n, i + 1); r = g.getBoundingClientRect(); signe = true; break; } }
+      const rw = w.getBoundingClientRect(), cs = getComputedStyle(w), fs = parseFloat(cs.fontSize), rang = e.parentElement.getBoundingClientRect();
+      const c = (mesureHz ||= document.createElement("canvas").getContext("2d")); c.font = fs + "px " + cs.fontFamily;
+      const m = c.measureText(signe ? "۞" : w.textContent), base = rw.top + (fs * 1.75 - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent;
+      const l = e.offsetWidth, h = e.offsetHeight, bord = e.closest(".page").getBoundingClientRect();
+      const x = signe && r ? r.left + r.width / 2 - l / 2 : rw.right - l;
+      e.style.left = Math.max(bord.left + 3, Math.min(bord.right - 3 - l, x)) - rang.left + "px";
+      e.style.top = base - m.actualBoundingBoxAscent - h - 0.5 - rang.top + "px";
+    });
+  }
   function render(second) {
     if (second) return rendu(true);
-    const a = scrollY > 0 ? ancre() : null; rendu(false); allerAncre(a); masques();
+    const a = scrollY > 0 ? ancre() : null; rendu(false); placerHz(); allerAncre(a); masques();
   }
+  // « Arabe seul » (réglages) : ni traduction, ni traits ; les lignes se rapprochent
+  let SEUL = store.get("arabeSeul", 0) == 1;
   function rendu(second) {
     root.style.setProperty("--fr", FR + "px");
     root.style.setProperty("--trait", (TRAIT / 100).toFixed(2));
     root.style.setProperty("--lg", LG + "px");
     root.style.setProperty("--ar", AR + "px");
-    root.style.setProperty("--res", Math.max(0, Math.round(FR * 1.35 + 8 + EC)) + "px");
+    root.style.setProperty("--res", (SEUL ? 6 : Math.max(0, Math.round(FR * 1.35 + 8 + EC))) + "px");
+    root.classList.toggle("seul", SEUL);
     if (MODE === "pages" && !second) { document.querySelectorAll(".mline").forEach((l) => (l.style.marginBottom = "")); fitPages(); }
+    if (SEUL) { document.querySelectorAll(".box > .layer").forEach((l) => l.replaceChildren()); return; }
     const FONT = FR, MIN_FONT = Math.max(2, FR * 0.72);
     const boxes = [...document.querySelectorAll(".box")];
     const rects = new Map(boxes.map((b) => [b, b.getBoundingClientRect()]));
@@ -1190,12 +1220,50 @@ window.lancerMoteur = () => {
     top = Math.max(y0 + g, Math.min(y1 - h - g, top));
     Object.assign(menu.style, { left: left + "px", top: top + "px", transformOrigin: "0 0", transform: "scale(" + 1 / s + ")" });
   };
-  const placerDefil = () => {
-    const e = $("#defil"), vv = window.visualViewport;
-    if (!vv || vv.scale < 1.01) { for (const p of ["left", "top", "bottom", "transform", "transformOrigin"]) e.style[p] = ""; return; }
-    const s = vv.scale; // page zoomée à deux doigts : la barre reste visible et à taille normale
-    Object.assign(e.style, { left: vv.offsetLeft + (vv.width - e.offsetWidth / s) / 2 + "px", top: vv.offsetTop + vv.height - (e.offsetHeight + 14) / s + "px", bottom: "auto", transformOrigin: "0 0", transform: "scale(" + 1 / s + ")" });
+  // barre du défilement : on la prend avec le doigt (ou la souris) et on la pose où on veut ; collée à un bord, elle se met debout.
+  // Une place retenue pour l'écran debout (p) et une pour le téléphone couché (l) : x et y vont de 0 à 1, v = 1 si elle est debout.
+  const BARRE_DEBUT = { p: { x: 0.5, y: 1, v: 0 }, l: { x: 0, y: 0.5, v: 1 } };
+  const BARRE = (() => { let o = {}; try { o = JSON.parse(store.get("defilPos", "{}")) || {}; } catch (e) {} const ok = (b) => b && [b.x, b.y].every((n) => n >= 0 && n <= 1); return { p: ok(o.p) ? o.p : { ...BARRE_DEBUT.p }, l: ok(o.l) ? o.l : { ...BARRE_DEBUT.l } }; })();
+  const barreIci = () => BARRE[document.documentElement.classList.contains("paysage") ? "l" : "p"];
+  const barreCadre = () => { // place disponible pour le coin haut gauche de la barre
+    const e = $("#defil"), b = barreIci(), vv = window.visualViewport || { scale: 1, offsetLeft: 0, offsetTop: 0, width: innerWidth, height: innerHeight }, s = vv.scale;
+    e.classList.toggle("debout", !!b.v); e.style.transformOrigin = "0 0"; e.style.transform = "scale(" + 1 / s + ")"; e.style.bottom = "auto"; // page agrandie : la barre garde sa taille
+    const r = e.getBoundingClientRect(), g = (b.v ? 1 : 6) / s, h = $("header").offsetHeight + 4 / s;
+    const larg = document.documentElement.clientWidth, droite = Math.min(vv.offsetLeft + vv.width, larg);
+    return { s, w: r.width, h: r.height, x0: vv.offsetLeft + g, x1: Math.max(vv.offsetLeft + g, droite - r.width - g), y0: vv.offsetTop + h, y1: Math.max(vv.offsetTop + h, vv.offsetTop + vv.height - r.height - 10 / s) };
   };
+  const placerDefil = () => {
+    const e = $("#defil"); if (!e.classList.contains("open")) return;
+    const c = barreCadre(), b = barreIci(), z = parseFloat(getComputedStyle(e).zoom) || 1;
+    e.style.left = (c.x0 + b.x * (c.x1 - c.x0)) / z + "px"; e.style.top = (c.y0 + b.y * (c.y1 - c.y0)) / z + "px";
+  };
+  (() => {
+    const e = $("#defil"); let d = null, fini = 0;
+    const prendre = () => { d.pris = true; e.classList.add("prise"); try { e.setPointerCapture(d.id); } catch (x) {} };
+    const lacher = () => { if (!d) return; clearTimeout(d.minuteur); if (d.pris) { fini = performance.now(); store.set("defilPos", JSON.stringify(BARRE)); } d = null; e.classList.remove("prise"); };
+    e.addEventListener("pointerdown", (ev) => {
+      if (d || ev.button > 0) return;
+      fini = 0;
+      const r = e.getBoundingClientRect();
+      d = { id: ev.pointerId, x: ev.clientX, y: ev.clientY, dx: r.left + r.width / 2 - ev.clientX, dy: r.top + r.height / 2 - ev.clientY, pris: false };
+      d.minuteur = setTimeout(() => { if (d && !d.pris) prendre(); }, 500);
+    });
+    window.addEventListener("pointermove", (ev) => {
+      if (!d || ev.pointerId !== d.id) return;
+      const b = barreIci(); let c = barreCadre();
+      if (!d.pris) { if (Math.hypot(ev.clientX - d.x, ev.clientY - d.y) * c.s < 9) return; prendre(); }
+      const bord = Math.min(ev.clientX - c.x0, c.x1 + c.w - ev.clientX) * c.s, v = b.v ? (bord < 70 ? 1 : 0) : bord < 32 ? 1 : 0;
+      if (v !== b.v) { b.v = v; d.dx = d.dy = 0; c = barreCadre(); }
+      const f = (p, a, z) => (z > a ? Math.min(1, Math.max(0, (p - a) / (z - a))) : 0);
+      b.x = b.v ? (ev.clientX > c.x0 + (c.x1 + c.w - c.x0) / 2 ? 1 : 0) : f(ev.clientX + d.dx - c.w / 2, c.x0, c.x1);
+      b.y = f(ev.clientY + d.dy - c.h / 2, c.y0, c.y1);
+      placerDefil();
+    });
+    window.addEventListener("pointerup", (ev) => { if (d && ev.pointerId === d.id) lacher(); });
+    window.addEventListener("pointercancel", (ev) => { if (d && ev.pointerId === d.id) lacher(); });
+    e.addEventListener("contextmenu", (ev) => ev.preventDefault());
+    e.addEventListener("click", (ev) => { if (performance.now() - fini < 400) { ev.stopPropagation(); ev.preventDefault(); } }, true); // on vient de la déplacer : ce n'est pas un appui sur un bouton
+  })();
   const suivreTout = () => { suivreEcran(); placerMenu(); placerDefil(); };
   // la barre du haut se cache quand on descend et revient dès qu'on remonte
   let dernierY = scrollY;
@@ -1228,6 +1296,18 @@ window.lancerMoteur = () => {
   const fermerTout = (sauf) => { ["#gopanel", "#list", "#vmenu"].forEach((s) => { if (s !== sauf) $(s).style.display = "none"; }); if (sauf !== "#reglages") { reg.classList.remove("open"); breg.classList.remove("on"); } };
   breg.addEventListener("click", (e) => { e.stopPropagation(); fermerTout("#reglages"); reg.classList.toggle("open"); breg.classList.toggle("on", reg.classList.contains("open")); });
   reg.addEventListener("click", (e) => e.stopPropagation());
+  // panneau plus haut que l'écran (téléphone couché, page agrandie) : il s'arrête en bas de l'écran et on descend dedans avec le doigt
+  const tenirReglages = () => {
+    reg.style.maxHeight = ""; reg.classList.remove("long"); if (!reg.classList.contains("open")) return;
+    const vv = window.visualViewport, bas = vv ? vv.offsetTop + vv.height : innerHeight, r = reg.getBoundingClientRect(), k = r.height / reg.offsetHeight || 1;
+    if (r.bottom > bas + 1) { reg.style.maxHeight = Math.max(120, (bas - r.top) / k) + "px"; reg.classList.add("long"); }
+  };
+  breg.addEventListener("click", tenirReglages);
+  window.addEventListener("resize", () => setTimeout(tenirReglages, 50));
+  if (window.visualViewport) visualViewport.addEventListener("resize", () => setTimeout(tenirReglages, 50));
+  const arb = $("#arb"), arbMontre = () => { arb.classList.toggle("on", SEUL); arb.setAttribute("aria-checked", SEUL); };
+  arb.addEventListener("click", () => { SEUL = !SEUL; store.set("arabeSeul", SEUL ? 1 : 0); arbMontre(); render(); });
+  arbMontre();
   document.addEventListener("click", (e) => {
     if (!e.target.closest("#gopanel")) gp.style.display = "none";
     if (!e.target.closest("#reglages")) { reg.classList.remove("open"); breg.classList.remove("on"); }
@@ -1257,11 +1337,11 @@ window.lancerMoteur = () => {
     marquer();
     box.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; e.preventDefault(); set(vals[+b.dataset.t - 1]); marquer(); });
   };
-  chiffres("#szb", [2.5, 3.5, 5, 7, 10], () => FR, (v) => { FR = v; sz.value = v; store.set("fr", v); schedule(); });
+  chiffres("#szb", [5, 7, 10], () => FR, (v) => { FR = v; sz.value = v; store.set("fr", v); schedule(); });
   chiffres("#stb", [0, 25, 45, 70, 100], () => TRAIT, (v) => { TRAIT = v; stt.value = v; store.set("trait", v); root.style.setProperty("--trait", (v / 100).toFixed(2)); });
   chiffres("#secb", [-12, -6, 0, 6, 12], () => EC, (v) => { EC = v; sec.value = v; store.set("ec", v); schedule(); });
   chiffres("#slgb", [-16, -8, 0, 12, 24], () => LG, (v) => { LG = v; slg.value = v; store.set("lg", v); schedule(); });
-  window.addEventListener("resize", () => schedule(150));
+  window.addEventListener("resize", () => { schedule(150); placerDefil(); });
 
   // notes : toucher le petit chiffre
   const pop = $("#pop");

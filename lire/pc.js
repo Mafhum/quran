@@ -5,7 +5,7 @@
   if (index) { if (self !== top) { try { top.location.replace(location.href); } catch (e) {} } return; }
   if (self !== top) {
     document.documentElement.classList.add("cadre-pc");
-    try { if (!localStorage.getItem("cs-pc-taille")) { localStorage.setItem("cs-fr", "10"); localStorage.setItem("cs-pc-taille", "1"); } } catch (e) {} // PC : traduction en taille 5 (10 px) au départ, ensuite on garde le choix du lecteur
+    try { if (!localStorage.getItem("cs-pc-taille")) { localStorage.setItem("cs-fr", "10"); localStorage.setItem("cs-pc-taille", "1"); } } catch (e) {} // PC : traduction en taille 3 (10 px) au départ, ensuite on garde le choix du lecteur
     var suivre = function () { try { top.history.replaceState(top.history.state, "", location.href); top.document.title = document.title; } catch (e) {} };
     addEventListener("load", suivre); addEventListener("hashchange", suivre);
     return;
