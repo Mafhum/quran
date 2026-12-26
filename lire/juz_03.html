@@ -8,7 +8,7 @@ var h=document.documentElement;h.lang=L||"fr";h.classList.add("lg-"+(L||"fr"));i
 html.choisir #choixlangue{display:flex}html.choisir body{overflow:hidden}
 #choixlangue .cl{width:min(320px,86vw);text-align:center;margin:auto;padding:28px 0}#choixlangue p{font-size:18px;line-height:1.5;margin:0 0 22px}
 #choixlangue button{display:block;width:100%;margin:10px 0;padding:16px;border:0;border-radius:14px;font-size:19px;font-weight:600;background:#f0d68a;color:#1f4e5f}</style>
-<script>(function(){var t=window.Capacitor||(window.matchMedia&&matchMedia("(pointer: coarse)").matches);var z=!t&&outerWidth&&innerWidth?outerWidth/innerWidth:1;if(!isFinite(z)||Math.abs(z-1)<.08)z=1;document.documentElement.style.setProperty("--z",z);var s=document.createElement("style");s.textContent="header,#list,#gopanel,#pop,#tafsir,#toast,#vmenu,#defil{zoom:"+(1/z)+"}html.charge #view{visibility:hidden}";document.documentElement.classList.add("charge");document.head.appendChild(s);try{history.scrollRestoration="manual"}catch(e){}})()</script>
+<script>(function(){var t=window.Capacitor||(window.matchMedia&&matchMedia("(pointer: coarse)").matches);var z=!t&&outerWidth&&innerWidth?outerWidth/innerWidth:1;if(!isFinite(z)||Math.abs(z-1)<.08)z=1;document.documentElement.style.setProperty("--z",z);var s=document.createElement("style");s.textContent="header,#list,#gopanel,#pop,#tafsir,#toast,#vmenu,#defil{zoom:"+(1/z)+"}html.charge #view,html.charge footer{visibility:hidden}";document.documentElement.classList.add("charge");document.head.appendChild(s);try{history.scrollRestoration="manual"}catch(e){}})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>/* téléphone tourné : la page (430 px) est agrandie pour remplir toute la largeur */(function(){var m=document.querySelector('meta[name=viewport]');function f(){var t=window.Capacitor||(window.matchMedia&&matchMedia("(pointer: coarse)").matches);var o=screen.orientation&&screen.orientation.type||"";var p=t&&(o.indexOf("landscape")===0||(!o&&Math.abs(window.orientation)===90));var c=p?"width=430":"width=device-width, initial-scale=1";document.documentElement.classList.toggle("paysage",!!p);if(m.content!==c)m.content=c}f();if(screen.orientation)screen.orientation.addEventListener("change",f);window.addEventListener("orientationchange",f)})();</script>
 <title>Juz 3</title>
@@ -177,7 +177,6 @@ footer{font-size:12px;color:#555;padding:16px;line-height:1.5}
 <div class="rg l-fr"><span class="rl">Traduction</span><span class="choix"><button data-tr="maach">Rachid Maach</button><button data-tr="ham">Hamidullah</button></span></div>
 </div>
 <div class="rs"><div class="rt"><span class="l-fr">Affichage</span><span class="l-tr">Görünüm</span><span class="l-en">Display</span><span class="l-de">Anzeige</span><span class="l-sq">Pamja</span><span class="l-bs">Prikaz</span><span class="l-ro">Afișare</span><span class="l-bn">প্রদর্শন</span><span class="l-ur">ڈسپلے</span><span class="l-es">Visualización</span><span class="l-id">Tampilan</span></div>
-<div class="rg"><span class="rl"><span class="l-fr">Lecture par</span><span class="l-tr">Okuma birimi</span><span class="l-en">Read by</span><span class="l-de">Lesen nach</span><span class="l-sq">Lexo sipas</span><span class="l-bs">Čitaj po</span><span class="l-ro">Citire pe</span><span class="l-bn">পড়ার ভাগ</span><span class="l-ur">پڑھنے کی تقسیم</span><span class="l-es">Leer por</span><span class="l-id">Baca per</span></span><span class="choix"><button data-un="juz"><span class="l-fr">Juz</span><span class="l-tr">Cüz</span><span class="l-en">Juz</span><span class="l-de">Juz</span><span class="l-sq">Xhuzi</span><span class="l-bs">Džuz</span><span class="l-ro">Juz</span><span class="l-bn">পারা</span><span class="l-ur">پارہ</span><span class="l-es">Yuz</span><span class="l-id">Juz</span></button><button data-un="hizb"><span class="l-fr">Hizb</span><span class="l-tr">Hizb</span><span class="l-en">Hizb</span><span class="l-de">Hizb</span><span class="l-sq">Hizb</span><span class="l-bs">Hizb</span><span class="l-ro">Hizb</span><span class="l-bn">হিযব</span><span class="l-ur">حزب</span><span class="l-es">Hizb</span><span class="l-id">Hizb</span></button><button data-un="sourate"><span class="l-fr">Sourate</span><span class="l-tr">Sûre</span><span class="l-en">Surah</span><span class="l-de">Sure</span><span class="l-sq">Sure</span><span class="l-bs">Sura</span><span class="l-ro">Sura</span><span class="l-bn">সূরা</span><span class="l-ur">سورت</span><span class="l-es">Sura</span><span class="l-id">Surah</span></button></span></div>
 <div class="rg"><span class="rl"><span class="l-fr">Taille du français</span><span class="l-tr">Meal yazı boyutu</span><span class="l-en">Translation size</span><span class="l-de">Größe der Übersetzung</span><span class="l-sq">Madhësia e përkthimit</span><span class="l-bs">Veličina prijevoda</span><span class="l-ro">Mărimea traducerii</span><span class="l-bn">অনুবাদের আকার</span><span class="l-ur">ترجمے کا سائز</span><span class="l-es">Tamaño de la traducción</span><span class="l-id">Ukuran terjemahan</span></span><input id="sz" type="hidden"><input id="sa" type="hidden"><span class="chiffres" id="szb"><button data-t="1">1</button><button data-t="2">2</button><button data-t="3">3</button></span></div>
 <div class="rg"><span class="rl"><span class="l-fr">Arabe seul</span><span class="l-tr">Yalnız Arapça</span><span class="l-en">Arabic only</span><span class="l-de">Nur Arabisch</span><span class="l-sq">Vetëm arabisht</span><span class="l-bs">Samo arapski</span><span class="l-ro">Doar în arabă</span><span class="l-bn">শুধু আরবি</span><span class="l-ur">صرف عربی</span><span class="l-es">Solo árabe</span><span class="l-id">Arab saja</span></span><span><button id="arb" class="coche" role="switch" aria-checked="false"><i></i></button></span></div>
 <div class="rg"><span class="rl"><span class="l-fr">Défilement auto</span><span class="l-tr">Otomatik kaydırma</span><span class="l-en">Auto-scroll</span><span class="l-de">Automatisch scrollen</span><span class="l-sq">Lëvizje automatike</span><span class="l-bs">Automatsko pomicanje</span><span class="l-ro">Derulare automată</span><span class="l-bn">স্বয়ংক্রিয় স্ক্রল</span><span class="l-ur">خودکار اسکرول</span><span class="l-es">Desplazamiento automático</span><span class="l-id">Gulir otomatis</span></span><span><button id="dfb" class="coche" role="switch" aria-checked="false"><i></i></button></span></div>
@@ -1035,6 +1034,8 @@ window.lancerMoteur = () => {
   const pageDe = (k) => { if (estHJ(k)) return pageDe(debutDe(k)); if (estP(k)) return +k.slice(1); const [s, v] = k.split(":").map(Number); return (NAV.vp[s] || [])[v - 1] || 0; };
   // aller à un verset : dans ce fichier si on l'a, sinon on ouvre le bon juz
   const allerA = (url) => { const meme = url.split("#")[0] === location.pathname.split("/").pop(); location.href = url; if (meme) location.reload(); };
+  // marque-page de hizb ou de juz : on lit ce hizb ou ce juz
+  const allerHJ = (k) => { const u = k[0] === "h" ? "hizb" : "juz", d = debutDe(k); if (store.get("unite", "sourate") === u) { goVerse(d, true); return; } store.set("unite", u); allerA(fichierJuz(juzDePage(pageDe(d))) + "#" + d); };
   document.addEventListener("click", (e) => { const a = e.target.closest(".juznav"); if (a && DATA.unite) { e.preventDefault(); allerA(a.getAttribute("href")); } });
   const goVerse = (k, avecFlash) => {
     const e = document.querySelector(`.w[data-v="${k}"]`);
@@ -1078,7 +1079,7 @@ window.lancerMoteur = () => {
     const d = e.target.closest(".del");
     if (d) { MARKS = MARKS.filter((x) => x !== d.dataset.v); delete MTXT[d.dataset.v]; saveMarks(); showMarks(); listMarks(); return; }
     const g = e.target.closest(".mk");
-    if (g) { $("#list").style.display = "none"; estHJ(g.dataset.v) ? goVerse(debutDe(g.dataset.v), true) : estP(g.dataset.v) ? goPage(+g.dataset.v.slice(1)) : goVerse(g.dataset.v, true); }
+    if (g) { $("#list").style.display = "none"; estHJ(g.dataset.v) ? allerHJ(g.dataset.v) : estP(g.dataset.v) ? goPage(+g.dataset.v.slice(1)) : goVerse(g.dataset.v, true); }
   });
   // menu du verset : toucher le numéro ﴿n﴾
   const menu = $("#vmenu"), sheet = $("#tafsir");
@@ -1289,8 +1290,6 @@ window.lancerMoteur = () => {
   const appliquerPo = () => { root.style.setProperty("--police", '"' + PO + '"'); document.querySelectorAll("[data-po]").forEach((b) => b.classList.toggle("on", b.dataset.po === PO)); };
   document.querySelectorAll("[data-po]").forEach((b) => b.addEventListener("click", () => { PO = b.dataset.po; store.set("police", PO); appliquerPo(); document.fonts.load('30px "' + PO + '"').then(() => render()); }));
   appliquerPo();
-  // lecture par juz / hizb / sourate (réglage) : on recharge à l'endroit lu
-  document.querySelectorAll("[data-un]").forEach((b) => { b.classList.toggle("on", b.dataset.un === store.get("unite", "juz")); b.addEventListener("click", () => { if (b.dataset.un === store.get("unite", "juz")) return; store.set("unite", b.dataset.un); const k = topVerse(); allerA(fichierJuz(juzDePage(pageDe(k))) + "#" + k); }); });
   // réglages : panneau qui s'ouvre et se ferme avec le bouton ⚙
   const reg = $("#reglages"), breg = $("#breg");
   const fermerTout = (sauf) => { ["#gopanel", "#list", "#vmenu"].forEach((s) => { if (s !== sauf) $(s).style.display = "none"; }); if (sauf !== "#reglages") { reg.classList.remove("open"); breg.classList.remove("on"); } };
@@ -1471,7 +1470,8 @@ window.lancerMoteur = () => {
 // et pour une sourate sur plusieurs juz, on va chercher les autres fichiers.
 (function () {
   const D = window.CORAN_DATA, NAV = D.nav;
-  let U = "juz"; try { U = localStorage.getItem("cs-unite") || "juz"; } catch (e) {}
+  // l’unité vient de la liste touchée sur l’accueil : Sourates, Juz ou Hizb (plus de réglage « Lecture par », sa décision du 26/12/2026)
+  let U = "sourate"; try { U = localStorage.getItem("cs-unite") || "sourate"; } catch (e) {}
   if (U !== "hizb" && U !== "sourate") { window.lancerMoteur(); return; }
   const kk = (k) => k.split(":").map(Number), avant = (a, b) => { const [s1, v1] = kk(a), [s2, v2] = kk(b); return s1 < s2 || (s1 === s2 && v1 < v2); };
   const juzDePage = (p) => { let j = 0; NAV.juzP.forEach((q, n) => { if (q && p >= q) j = n + 1; }); return j || 1; };
