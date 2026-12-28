@@ -703,6 +703,16 @@ window.lancerMoteur = () => {
           else if (spareB < 0 && spareA > 0) { const d = Math.min(-spareB, spareA); a.R -= d; b.L -= d; }
         }
       }
+      // texte encore trop serré : il prend la place vraiment libre autour de lui (bout de trait sans texte, numéro de
+      // verset, bord de page) avant de rapetisser ; d'abord à gauche, pour garder son début au début du trait, puis à droite
+      const bord = row[0].box.clientWidth - 5;
+      for (let i = row.length - 1; i >= 0; i--) {
+        const lb = row[i], g = i ? row[i - 1].R : 5, d = i < row.length - 1 ? row[i + 1].L : bord;
+        let manque = lb.need + 1 - (lb.R - lb.L); lb.plus = 0;
+        if (manque <= 0) continue;
+        const pg = Math.max(0, Math.min(manque, lb.L - g)); lb.L -= pg; manque -= pg;
+        const pd = Math.max(0, Math.min(manque, d - lb.R)); lb.R += pd; lb.plus = pd;
+      }
       row.forEach((lb) => {
         const tw = Math.max(30, lb.R - lb.L);
         let size = FONT;
@@ -712,7 +722,7 @@ window.lancerMoteur = () => {
         const bw = lb.box.clientWidth, tx = Math.min(textWidth(lb.part, size) + 6, tw);
         let L = lb.L;
         // « au début du mot arabe » : le français commence exactement au début (à droite) du trait
-        if (view.classList.contains("fr-debut")) L = lb.segR - tw;
+        if (view.classList.contains("fr-debut")) L = lb.segR + lb.plus - tw;
         const c = L + tw / 2;
         if (c + tx / 2 > bw - 4) L -= c + tx / 2 - (bw - 4);
         if (L + tw / 2 - tx / 2 < 4) L += 4 - (L + tw / 2 - tx / 2);
