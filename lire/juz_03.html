@@ -928,6 +928,7 @@ window.lancerMoteur = () => {
     });
     const labels = [];
     const res = Math.max(0, Math.round(FR * 1.35 + 8 + EC));
+    let rang = 0; // la couleur change à chaque groupe, y compris d'un verset à l'autre
     DATA.verses.forEach((x) => {
       const els = byVerse.get(x.k) || [];
       let a0 = 0, f0 = 0;
@@ -960,7 +961,7 @@ window.lancerMoteur = () => {
         } else parts = splitByMeaning(text, lines.map((l) => l.n));
         // position (en mots) du début de chaque morceau, pour repérer un passage déplacé par le traducteur
         const debuts = []; { let p0 = gf0; parts.forEach((p) => { debuts.push(p0); p0 += p ? p.split(/\s+/).length : 0; }); }
-        const cls = "c" + (gi % 2);
+        const cls = "c" + (rang++ % 2);
         lines.forEach((l, li) => {
           const br = rects.get(l.box), fr = frags.get(l.box);
           const x0 = l.left - br.left + 2, w = Math.max(14, l.right - l.left - 4);

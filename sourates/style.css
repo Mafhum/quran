@@ -11,7 +11,7 @@ h1{font-size:clamp(28px,5vw,40px);line-height:1.15;letter-spacing:-.01em;margin:
 .v{border-bottom:1px solid var(--trait);padding:20px 0 14px;scroll-margin-top:10px;content-visibility:auto;contain-intrinsic-size:auto 220px}
 .t{direction:rtl;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-start}
 .g{width:min-content;max-width:100%}.g b{display:block;font:400 32px/1.75 "CoranSens Naskh",serif;white-space:nowrap;border-bottom:3px solid #2f6fd673}.g.long{width:auto}.g.long b{white-space:normal}
-.g i{display:block;direction:ltr;text-align:center;font-style:normal;font-weight:600;font-size:14px;line-height:1.3;padding-top:5px;color:#2456a8}.g:nth-child(even) b{border-color:#1f9d5573}.g:nth-child(even) i{color:#17803f}
+.g i{display:block;direction:ltr;text-align:center;font-style:normal;font-weight:600;font-size:14px;line-height:1.3;padding-top:5px;color:#2456a8}.g.c1 b{border-color:#1f9d5573}.g.c1 i{color:#17803f}
 .n{font:26px/2.1 "CoranSens Naskh",serif;color:#8a6d2c;white-space:nowrap}.wq{position:relative;top:-.32em}.wqm{top:-.5em}.wqh{top:-.62em}
 sup{color:#b0621a;font-size:.75em;line-height:0}.nt{font-size:14px;line-height:1.5;color:var(--gris);margin:12px 0 0}
 details{margin-top:8px}summary{cursor:pointer;color:var(--vert);font-weight:600;font-size:15px;padding:8px 0;width:max-content;max-width:100%}details p{margin:4px 0 10px;max-width:44em}
